@@ -71,4 +71,17 @@ public class HeadlessWindowTests
         window.KeyPressQwerty(PhysicalKey.Z, RawInputModifiers.Control);
         Assert.Equal(before, editor.Document.Figures.Count);
     }
+
+    [AvaloniaFact]
+    public void Opening_a_missing_file_from_the_command_line_shows_an_error_instead_of_crashing()
+    {
+        var missing = Path.Combine(Path.GetTempPath(), $"newpaint-missing-{Guid.NewGuid():N}.xml");
+
+        var window = new MainWindow(missing);
+        window.Show();
+        Avalonia.Threading.Dispatcher.UIThread.RunJobs();
+
+        Assert.True(window.IsVisible);
+        Assert.Contains(window.OwnedWindows, w => w.IsVisible && w.Title == "NewPaint");
+    }
 }

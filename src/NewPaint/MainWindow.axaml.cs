@@ -500,6 +500,20 @@ public partial class MainWindow : Window
 
     private void ShowError(string message)
     {
+        // A file passed on the command line is opened from the constructor, before the
+        // window is shown; a dialog cannot have a hidden owner, so wait until it opens.
+        if (!IsVisible)
+        {
+            void ShowWhenOpened(object? sender, EventArgs e)
+            {
+                Opened -= ShowWhenOpened;
+                ShowError(message);
+            }
+
+            Opened += ShowWhenOpened;
+            return;
+        }
+
         var dialog = new Window
         {
             Title = "NewPaint",

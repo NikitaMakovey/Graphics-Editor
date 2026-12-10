@@ -54,14 +54,15 @@ dotnet test
 ```
 
 ```
-Passed!  - Failed:     0, Passed:    35, Skipped:     0, Total:    35, Duration: 1 s - NewPaint.Tests.dll (net10.0)
+Passed!  - Failed:     0, Passed:    36, Skipped:     0, Total:    36, Duration: 1 s - NewPaint.Tests.dll (net10.0)
 ```
 
 The tests cover the non-UI logic: figure geometry, cloning, XML round-trip (also
 under a decimal-comma culture), SVG export, the undo/redo history, and every tool
-driven through the editor model. Two more tests run the real main window on
-Avalonia's headless platform. One draws with the mouse and undoes with Ctrl+Z. The
-other exports the canvas to PNG. CI runs `dotnet build` and `dotnet test` on Ubuntu,
+driven through the editor model. Three more tests run the real main window on
+Avalonia's headless platform: one draws with the mouse and undoes with Ctrl+Z, one
+exports the canvas to PNG, and one checks that a missing file on the command line
+shows an error instead of crashing. CI runs `dotnet build` and `dotnet test` on Ubuntu,
 macOS and Windows.
 
 ## Controls
