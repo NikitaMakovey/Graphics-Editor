@@ -1,0 +1,111 @@
+﻿<Window xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:local="using:NewPaint"
+        x:Class="NewPaint.MainWindow"
+        Title="NewPaint"
+        Icon="/Assets/app-icon.png"
+        Width="1000" Height="640"
+        MinWidth="760" MinHeight="420">
+
+    <DockPanel>
+        <Menu DockPanel.Dock="Top">
+            <MenuItem Header="_File">
+                <MenuItem Header="_New" InputGesture="Ctrl+N" Click="New_Click" />
+                <MenuItem Header="_Open..." InputGesture="Ctrl+O" Click="Open_Click" />
+                <MenuItem Header="_Save" InputGesture="Ctrl+S" Click="Save_Click" />
+                <MenuItem Header="Save _As..." InputGesture="Ctrl+Shift+S" Click="SaveAs_Click" />
+                <Separator />
+                <MenuItem Header="Export _PNG..." Click="ExportPng_Click" />
+                <MenuItem Header="Export S_VG..." Click="ExportSvg_Click" />
+                <Separator />
+                <MenuItem Header="E_xit" Click="Exit_Click" />
+            </MenuItem>
+            <MenuItem Header="_Edit">
+                <MenuItem Header="_Undo" InputGesture="Ctrl+Z" Click="Undo_Click" />
+                <MenuItem Header="_Redo" InputGesture="Ctrl+Y" Click="Redo_Click" />
+                <Separator />
+                <MenuItem Header="Cu_t" InputGesture="Ctrl+X" Click="Cut_Click" />
+                <MenuItem Header="_Copy" InputGesture="Ctrl+C" Click="Copy_Click" />
+                <MenuItem Header="_Paste" InputGesture="Ctrl+V" Click="Paste_Click" />
+                <MenuItem Header="_Delete / Clear all" InputGesture="Delete" Click="Delete_Click" />
+            </MenuItem>
+            <MenuItem Header="_View">
+                <MenuItem Header="_Reset zoom" InputGesture="D0" Click="ResetView_Click" />
+            </MenuItem>
+        </Menu>
+
+        <!-- Toolbar: tool buttons + palette -->
+        <Border DockPanel.Dock="Top" Background="#D4D2D2" Padding="6,4">
+            <StackPanel Orientation="Horizontal" Spacing="16">
+                <StackPanel x:Name="ToolBar" Orientation="Horizontal" VerticalAlignment="Center" />
+
+                <StackPanel Orientation="Horizontal" Spacing="8" VerticalAlignment="Center">
+                    <StackPanel Spacing="2">
+                        <TextBlock FontSize="11" Text="Current" HorizontalAlignment="Center" />
+                        <Button x:Name="PrimarySwatch" Classes="chosen current" Background="Black"
+                                Click="ChosenColor_Click" ToolTip.Tip="Outline colour (left click a palette colour to set)" />
+                    </StackPanel>
+                    <StackPanel Spacing="2">
+                        <TextBlock FontSize="11" Text="Second" HorizontalAlignment="Center" />
+                        <Button x:Name="SecondarySwatch" Classes="chosen" Background="White"
+                                Click="ChosenColor_Click" ToolTip.Tip="Fill colour for right-button shapes" />
+                    </StackPanel>
+                    <UniformGrid x:Name="Palette" Rows="2" Columns="8" VerticalAlignment="Center" />
+                </StackPanel>
+            </StackPanel>
+        </Border>
+
+        <!-- Status bar -->
+        <Border DockPanel.Dock="Bottom" Background="#E8E8E8" Padding="8,2">
+            <TextBlock x:Name="StatusText" FontSize="12" />
+        </Border>
+
+        <!-- Properties panel -->
+        <Border DockPanel.Dock="Left" Width="190" Background="#F0F0F0" BorderBrush="#C8C8C8" BorderThickness="0,0,1,0">
+            <StackPanel Margin="8" Spacing="6">
+                <TextBlock Text="Properties" FontWeight="Bold" FontSize="18" HorizontalAlignment="Center" />
+                <TextBlock x:Name="NoSelectionHint" TextWrapping="Wrap" FontSize="12" Foreground="#606060"
+                           Text="Use the selection tool to select figures and edit their properties." />
+
+                <StackPanel x:Name="StandardProps" Spacing="4" IsVisible="False">
+                    <TextBlock Text="Thickness" />
+                    <NumericUpDown x:Name="ThicknessInput" Minimum="1" Maximum="10000" Increment="1" Value="1" FormatString="0.##" />
+                    <TextBlock Text="Line style" />
+                    <ComboBox x:Name="LineStyleInput" HorizontalAlignment="Stretch" SelectedIndex="0">
+                        <ComboBoxItem>Solid</ComboBoxItem>
+                        <ComboBoxItem>Dash</ComboBoxItem>
+                        <ComboBoxItem>Dot</ComboBoxItem>
+                        <ComboBoxItem>DashDot</ComboBoxItem>
+                    </ComboBox>
+                    <TextBlock Text="Z-index" />
+                    <NumericUpDown x:Name="ZIndexInput" Minimum="1" Maximum="10000" Increment="1" Value="1" FormatString="0" />
+                </StackPanel>
+
+                <StackPanel x:Name="FillProps" Spacing="4" IsVisible="False">
+                    <CheckBox x:Name="FillInput" Content="Fill" />
+                    <Button Content="Change fill colour" HorizontalAlignment="Stretch" Click="FillColor_Click"
+                            ToolTip.Tip="Set the fill of the selected shapes to the second colour" />
+                </StackPanel>
+
+                <StackPanel x:Name="RoundProps" Spacing="4" IsVisible="False">
+                    <TextBlock Text="X-round" />
+                    <NumericUpDown x:Name="RadiusXInput" Minimum="0" Maximum="10000" Increment="1" Value="30" FormatString="0.##" />
+                    <TextBlock Text="Y-round" />
+                    <NumericUpDown x:Name="RadiusYInput" Minimum="0" Maximum="10000" Increment="1" Value="30" FormatString="0.##" />
+                </StackPanel>
+
+                <Button x:Name="ApplyButton" Content="Apply" IsVisible="False" HorizontalAlignment="Stretch"
+                        HorizontalContentAlignment="Center" Click="Apply_Click" />
+            </StackPanel>
+        </Border>
+
+        <!-- Canvas with scroll bars -->
+        <Grid ColumnDefinitions="*,Auto" RowDefinitions="*,Auto">
+            <local:DrawingCanvas x:Name="CanvasView" Cursor="Cross" />
+            <ScrollBar x:Name="ScrollBarY" Grid.Column="1" Orientation="Vertical" AllowAutoHide="False"
+                       Minimum="-2000" Maximum="2000" ViewportSize="400" />
+            <ScrollBar x:Name="ScrollBarX" Grid.Row="1" Orientation="Horizontal" AllowAutoHide="False"
+                       Minimum="-2000" Maximum="2000" ViewportSize="400" />
+        </Grid>
+    </DockPanel>
+</Window>
