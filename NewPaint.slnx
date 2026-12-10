@@ -2,4 +2,7 @@
   <Folder Name="/src/">
     <Project Path="src/NewPaint/NewPaint.csproj" />
   </Folder>
+  <Folder Name="/tests/">
+    <Project Path="tests/NewPaint.Tests/NewPaint.Tests.csproj" />
+  </Folder>
 </Solution>
